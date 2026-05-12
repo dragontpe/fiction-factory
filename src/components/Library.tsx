@@ -1,26 +1,28 @@
 import { useEffect, useState } from "react";
 import { type SavedPlot, listPlots, toggleFavorite, deletePlot } from "../lib/db";
+import type { GenreId } from "../data/wheels";
+import { getGenre } from "../data/wheels";
 
 type Props = {
   refreshKey: number;
+  currentGenre: GenreId;
   onOpen: (plot: SavedPlot) => void;
 };
 
-export function Library({ refreshKey, onOpen }: Props) {
+export function Library({ refreshKey, currentGenre, onOpen }: Props) {
   const [plots, setPlots] = useState<SavedPlot[]>([]);
   const [filter, setFilter] = useState("");
+  const [genreFilter, setGenreFilter] = useState<GenreId | "all">(currentGenre);
 
   useEffect(() => {
     listPlots().then(setPlots).catch(console.error);
   }, [refreshKey]);
 
   const filtered = plots.filter((p) => {
+    if (genreFilter !== "all" && p.genre !== genreFilter) return false;
     if (!filter) return true;
     const q = filter.toLowerCase();
-    return (
-      p.title.toLowerCase().includes(q) ||
-      p.notes.toLowerCase().includes(q)
-    );
+    return p.title.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q);
   });
 
   const handleFavorite = async (p: SavedPlot, e: React.MouseEvent) => {
@@ -40,12 +42,23 @@ export function Library({ refreshKey, onOpen }: Props) {
     <div className="library">
       <div className="library-header">
         <h2>Filed Plots</h2>
-        <input
-          className="library-search"
-          placeholder="Search…"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        />
+        <div className="library-controls">
+          <select
+            className="library-search"
+            value={genreFilter}
+            onChange={(e) => setGenreFilter(e.target.value as GenreId | "all")}
+          >
+            <option value="all">All genres</option>
+            <option value="mystery">Mystery</option>
+            <option value="scifi">Sci-Fi</option>
+          </select>
+          <input
+            className="library-search"
+            placeholder="Search…"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
+        </div>
       </div>
       <div className="library-list">
         {filtered.length === 0 && (
@@ -61,7 +74,8 @@ export function Library({ refreshKey, onOpen }: Props) {
                 {p.title || "Untitled"}
               </div>
               <div className="library-item-date">
-                {new Date(p.createdAt).toLocaleDateString()}
+                <span className="library-genre-tag">{getGenre(p.genre).name}</span>
+                <span> · {new Date(p.createdAt).toLocaleDateString()}</span>
               </div>
             </div>
             <div className="library-item-actions">

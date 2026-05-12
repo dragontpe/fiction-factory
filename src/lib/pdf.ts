@@ -1,26 +1,25 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { save } from "@tauri-apps/plugin-dialog";
 import { writeFile } from "@tauri-apps/plugin-fs";
-import { WHEELS } from "../data/wheels";
+import type { Genre } from "../data/wheels";
 
 export async function exportPlotPdf(
   title: string,
   notes: string,
-  results: Record<string, number>
+  results: Record<string, number>,
+  genre: Genre
 ) {
   const pdf = await PDFDocument.create();
   const courier = await pdf.embedFont(StandardFonts.Courier);
   const courierBold = await pdf.embedFont(StandardFonts.CourierBold);
   const courierOblique = await pdf.embedFont(StandardFonts.CourierOblique);
 
-  // A5: 420 x 595 pt
   const page = pdf.addPage([420, 595]);
   const { width, height } = page.getSize();
 
   const ink = rgb(0.15, 0.1, 0.05);
   const fade = rgb(0.45, 0.35, 0.2);
 
-  // Header
   page.drawText("FICTION FACTORY", {
     x: 36,
     y: height - 50,
@@ -28,7 +27,7 @@ export async function exportPlotPdf(
     font: courierBold,
     color: ink,
   });
-  page.drawText("Plot Brief — Gardner's Wheels", {
+  page.drawText(`Plot Brief — ${genre.tagline}`, {
     x: 36,
     y: height - 66,
     size: 8,
@@ -42,7 +41,6 @@ export async function exportPlotPdf(
     color: fade,
   });
 
-  // Title
   const date = new Date().toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -63,9 +61,8 @@ export async function exportPlotPdf(
     color: fade,
   });
 
-  // Wheel results
   let y = height - 145;
-  for (const wheel of WHEELS) {
+  for (const wheel of genre.wheels) {
     const idx = results[wheel.id];
     if (idx === undefined) continue;
     const entry = wheel.entries[idx];
@@ -79,7 +76,6 @@ export async function exportPlotPdf(
     });
     y -= 11;
 
-    // wrap long entries
     const lines = wrapText(entry, 50);
     for (const line of lines) {
       page.drawText(line, {
@@ -93,10 +89,9 @@ export async function exportPlotPdf(
     }
     y -= 4;
 
-    if (y < 100) break; // page bounds
+    if (y < 100) break;
   }
 
-  // Notes
   if (notes.trim()) {
     if (y > 80) {
       page.drawLine({
@@ -106,13 +101,7 @@ export async function exportPlotPdf(
         color: fade,
       });
       y -= 18;
-      page.drawText("NOTES", {
-        x: 36,
-        y,
-        size: 7,
-        font: courierBold,
-        color: fade,
-      });
+      page.drawText("NOTES", { x: 36, y, size: 7, font: courierBold, color: fade });
       y -= 12;
       const noteLines = notes.split("\n").flatMap((l) => wrapText(l, 50));
       for (const line of noteLines) {
@@ -123,8 +112,7 @@ export async function exportPlotPdf(
     }
   }
 
-  // Footer
-  page.drawText("Erle Stanley Gardner's Plot Wheels — Fugate (1980)", {
+  page.drawText(`Source: ${genre.source}`, {
     x: 36,
     y: 24,
     size: 6,

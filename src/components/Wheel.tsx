@@ -74,9 +74,9 @@ export function Wheel({
         >
           <defs>
             <radialGradient id={`grad-${wheel.id}`} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#e6d2a8" />
-              <stop offset="70%" stopColor="#d4ba85" />
-              <stop offset="100%" stopColor="#a08552" />
+              <stop offset="0%" stopColor="var(--disc-grad-0)" />
+              <stop offset="70%" stopColor="var(--disc-grad-1)" />
+              <stop offset="100%" stopColor="var(--disc-grad-2)" />
             </radialGradient>
             <filter id={`tex-${wheel.id}`}>
               <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" />
@@ -90,7 +90,7 @@ export function Wheel({
             cy={center}
             r={radius}
             fill={`url(#grad-${wheel.id})`}
-            stroke="#6b4f2a"
+            stroke="var(--disc-stroke)"
             strokeWidth="1.5"
           />
           <circle
@@ -111,15 +111,15 @@ export function Wheel({
                   y1={center - radius}
                   x2={center}
                   y2={center - radius + 5}
-                  stroke="#6b4f2a"
+                  stroke="var(--disc-stroke)"
                   strokeWidth="0.5"
                 />
                 <text
                   x={center}
                   y={center - textRadius + 8}
                   fontSize={fontSize}
-                  fontFamily="'Special Elite', monospace"
-                  fill="#2a1a08"
+                  fontFamily="var(--body-font)"
+                  fill="var(--disc-text)"
                   textAnchor="middle"
                   className="entry-text"
                 >
@@ -130,18 +130,18 @@ export function Wheel({
               </g>
             );
           })}
-          <circle cx={center} cy={center} r={wheel.size === "large" ? 9 : 6} fill="#b8941f" stroke="#5c4810" strokeWidth="1" />
-          <circle cx={center - 2} cy={center - 2} r={wheel.size === "large" ? 2.5 : 1.8} fill="#e8c958" opacity="0.7" />
+          <circle cx={center} cy={center} r={wheel.size === "large" ? 9 : 6} fill="var(--accent)" stroke="var(--accent-dark)" strokeWidth="1" />
+          <circle cx={center - 2} cy={center - 2} r={wheel.size === "large" ? 2.5 : 1.8} fill="var(--accent-light)" opacity="0.7" />
         </svg>
         <div className="wheel-arrow">
           <svg width={16} height={20} viewBox="0 0 16 20">
             <polygon
               points="8,20 1,7 5,7 5,0 11,0 11,7 15,7"
-              fill="#5a4422"
-              stroke="#2a1a08"
+              fill="var(--accent)"
+              stroke="var(--accent-dark)"
               strokeWidth="0.5"
             />
-            <polygon points="8,20 3,10 13,10" fill="#3a2a14" />
+            <polygon points="8,20 3,10 13,10" fill="var(--accent-light)" />
           </svg>
         </div>
         <button

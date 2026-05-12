@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { WHEELS } from "../data/wheels";
+import type { Wheel } from "../data/wheels";
 
 type Props = {
+  wheels: Wheel[];
   results: Record<string, number>;
   spinning: Record<string, boolean>;
   title: string;
@@ -14,6 +15,7 @@ type Props = {
 };
 
 export function PlotCard({
+  wheels,
   results,
   spinning,
   title,
@@ -25,8 +27,8 @@ export function PlotCard({
   saving,
 }: Props) {
   const [showAll, setShowAll] = useState(false);
-  const filledCount = WHEELS.filter((w) => results[w.id] !== undefined).length;
-  const allFilled = filledCount === WHEELS.length;
+  const filledCount = wheels.filter((w) => results[w.id] !== undefined).length;
+  const allFilled = filledCount === wheels.length;
 
   return (
     <div className="plot-card">
@@ -38,11 +40,11 @@ export function PlotCard({
           onChange={(e) => onTitleChange(e.target.value)}
         />
         <div className="plot-card-meta">
-          {filledCount}/{WHEELS.length}
+          {filledCount}/{wheels.length}
         </div>
       </div>
       <div className="plot-card-body">
-        {WHEELS.map((w) => {
+        {wheels.map((w) => {
           const idx = results[w.id];
           const isSpinning = !!spinning[w.id];
           if (idx === undefined && !isSpinning && !showAll) return null;

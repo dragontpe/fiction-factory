@@ -1,4 +1,5 @@
 import Database from "@tauri-apps/plugin-sql";
+import type { GenreId } from "../data/wheels";
 
 let dbPromise: Promise<Database> | null = null;
 
@@ -15,6 +16,7 @@ export type PlotRow = {
   notes: string;
   results_json: string;
   favorite: number;
+  genre: string;
   created_at: string;
 };
 
@@ -24,6 +26,7 @@ export type SavedPlot = {
   notes: string;
   results: Record<string, number>;
   favorite: boolean;
+  genre: GenreId;
   createdAt: string;
 };
 
@@ -34,6 +37,7 @@ function rowToPlot(row: PlotRow): SavedPlot {
     notes: row.notes,
     results: JSON.parse(row.results_json),
     favorite: row.favorite === 1,
+    genre: (row.genre as GenreId) || "mystery",
     createdAt: row.created_at,
   };
 }
@@ -41,12 +45,13 @@ function rowToPlot(row: PlotRow): SavedPlot {
 export async function savePlot(
   title: string,
   notes: string,
-  results: Record<string, number>
+  results: Record<string, number>,
+  genre: GenreId
 ): Promise<number> {
   const db = await getDb();
   const result = await db.execute(
-    "INSERT INTO plots (title, notes, results_json) VALUES ($1, $2, $3)",
-    [title, notes, JSON.stringify(results)]
+    "INSERT INTO plots (title, notes, results_json, genre) VALUES ($1, $2, $3, $4)",
+    [title, notes, JSON.stringify(results), genre]
   );
   return result.lastInsertId ?? 0;
 }
@@ -55,12 +60,13 @@ export async function updatePlot(
   id: number,
   title: string,
   notes: string,
-  results: Record<string, number>
+  results: Record<string, number>,
+  genre: GenreId
 ): Promise<void> {
   const db = await getDb();
   await db.execute(
-    "UPDATE plots SET title = $1, notes = $2, results_json = $3 WHERE id = $4",
-    [title, notes, JSON.stringify(results), id]
+    "UPDATE plots SET title = $1, notes = $2, results_json = $3, genre = $4 WHERE id = $5",
+    [title, notes, JSON.stringify(results), genre, id]
   );
 }
 

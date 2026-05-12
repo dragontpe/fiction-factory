@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { LARGE_WHEELS, SMALL_WHEELS, WHEELS, randomEntry } from "./data/wheels";
+import { useEffect, useMemo, useState } from "react";
+import { GENRE_LIST, getGenre, randomEntry, type GenreId } from "./data/wheels";
 import { Wheel } from "./components/Wheel";
 import { PlotCard } from "./components/PlotCard";
 import { Library } from "./components/Library";
@@ -7,11 +7,24 @@ import { savePlot, updatePlot, type SavedPlot } from "./lib/db";
 import { exportPlotPdf } from "./lib/pdf";
 
 const SPIN_DURATION_MS = 2800;
+const GENRE_STORAGE_KEY = "fiction-factory.genre";
+
+function loadGenre(): GenreId {
+  try {
+    const stored = localStorage.getItem(GENRE_STORAGE_KEY);
+    if (stored === "mystery" || stored === "scifi") return stored;
+  } catch {}
+  return "mystery";
+}
 
 export default function App() {
-  // `targets` is what each wheel animates toward — set immediately on spin.
+  const [genreId, setGenreId] = useState<GenreId>(loadGenre);
+  const genre = useMemo(() => getGenre(genreId), [genreId]);
+  const wheels = genre.wheels;
+  const largeWheels = useMemo(() => wheels.filter((w) => w.size === "large"), [wheels]);
+  const smallWheels = useMemo(() => wheels.filter((w) => w.size === "small"), [wheels]);
+
   const [targets, setTargets] = useState<Record<string, number>>({});
-  // `results` is the *revealed* result — set only when the spin animation completes.
   const [results, setResults] = useState<Record<string, number>>({});
   const [spinning, setSpinning] = useState<Record<string, boolean>>({});
   const [locked, setLocked] = useState<Record<string, boolean>>({});
@@ -23,9 +36,30 @@ export default function App() {
   const [showLibrary, setShowLibrary] = useState(false);
   const [cardOpen, setCardOpen] = useState(true);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(GENRE_STORAGE_KEY, genreId);
+    } catch {}
+  }, [genreId]);
+
+  const switchGenre = (newGenre: GenreId) => {
+    if (newGenre === genreId) return;
+    if (Object.keys(results).length > 0 || Object.keys(targets).length > 0) {
+      if (!confirm("Switching genre clears the current plot. Continue?")) return;
+    }
+    setGenreId(newGenre);
+    setTargets({});
+    setResults({});
+    setLocked({});
+    setSpinning({});
+    setTitle("");
+    setNotes("");
+    setEditingId(null);
+  };
+
   const spinWheel = (wheelId: string) => {
     if (spinning[wheelId] || locked[wheelId]) return;
-    const wheel = WHEELS.find((w) => w.id === wheelId);
+    const wheel = wheels.find((w) => w.id === wheelId);
     if (!wheel) return;
     const newIndex = randomEntry(wheel);
     setSpinning((s) => ({ ...s, [wheelId]: true }));
@@ -39,7 +73,7 @@ export default function App() {
   const spinAll = () => {
     const newTargets: Record<string, number> = {};
     const spins: Record<string, boolean> = {};
-    for (const w of WHEELS) {
+    for (const w of wheels) {
       if (locked[w.id]) continue;
       newTargets[w.id] = randomEntry(w);
       spins[w.id] = true;
@@ -72,9 +106,9 @@ export default function App() {
     setSaving(true);
     try {
       if (editingId !== null) {
-        await updatePlot(editingId, title, notes, results);
+        await updatePlot(editingId, title, notes, results, genreId);
       } else {
-        const id = await savePlot(title, notes, results);
+        const id = await savePlot(title, notes, results, genreId);
         setEditingId(id);
       }
       setRefreshKey((k) => k + 1);
@@ -88,7 +122,7 @@ export default function App() {
 
   const handleExport = async () => {
     try {
-      await exportPlotPdf(title || "Untitled Plot", notes, results);
+      await exportPlotPdf(title || "Untitled Plot", notes, results, genre);
     } catch (e) {
       console.error(e);
       alert("Failed to export: " + e);
@@ -96,6 +130,9 @@ export default function App() {
   };
 
   const handleOpen = (plot: SavedPlot) => {
+    if (plot.genre !== genreId) {
+      setGenreId(plot.genre as GenreId);
+    }
     setTargets(plot.results);
     setResults(plot.results);
     setTitle(plot.title);
@@ -105,7 +142,6 @@ export default function App() {
     setShowLibrary(false);
   };
 
-  // Keyboard shortcut: spacebar to spin all
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.code === "Space" && !(e.target as HTMLElement)?.matches("input, textarea")) {
@@ -116,25 +152,42 @@ export default function App() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locked]);
+  }, [locked, wheels]);
 
   return (
-    <div className={`app ${cardOpen ? "card-open" : "card-closed"}`}>
+    <div className={`app theme-${genreId} ${cardOpen ? "card-open" : "card-closed"}`}>
       <header className="app-header">
         <div className="app-title">
-          <span className="title-fiction">FICTION</span>
-          <span className="title-factory">FACTORY</span>
+          {genreId === "mystery" ? (
+            <>
+              <span className="title-fiction">FICTION</span>
+              <span className="title-factory">FACTORY</span>
+            </>
+          ) : (
+            <>
+              <span className="title-fiction">FICTION</span>
+              <span className="title-factory">FACTORY/68</span>
+            </>
+          )}
+        </div>
+        <div className="genre-tabs">
+          {GENRE_LIST.map((g) => (
+            <button
+              key={g.id}
+              className={`genre-tab ${g.id === genreId ? "active" : ""}`}
+              onClick={() => switchGenre(g.id)}
+              title={g.tagline}
+            >
+              {g.name}
+            </button>
+          ))}
         </div>
         <div className="app-actions">
           <button onClick={spinAll} className="lever-button" title="Spin all unlocked wheels (Space)">
             <span className="lever-icon">⚙</span> Spin All
           </button>
-          <button onClick={clearAll} className="ghost-button">
-            New Plot
-          </button>
-          <button onClick={() => setShowLibrary((v) => !v)} className="ghost-button">
-            Filing Cabinet
-          </button>
+          <button onClick={clearAll} className="ghost-button">New Plot</button>
+          <button onClick={() => setShowLibrary((v) => !v)} className="ghost-button">Filing Cabinet</button>
           <button onClick={() => setCardOpen((v) => !v)} className="ghost-button">
             {cardOpen ? "Hide Card →" : "← Show Card"}
           </button>
@@ -143,7 +196,7 @@ export default function App() {
 
       <main className="desk">
         <div className="wheel-row wheel-row-large">
-          {LARGE_WHEELS.map((w) => (
+          {largeWheels.map((w) => (
             <Wheel
               key={w.id}
               wheel={w}
@@ -157,7 +210,7 @@ export default function App() {
           ))}
         </div>
         <div className="wheel-row wheel-row-small">
-          {SMALL_WHEELS.map((w) => (
+          {smallWheels.map((w) => (
             <Wheel
               key={w.id}
               wheel={w}
@@ -174,6 +227,7 @@ export default function App() {
 
       <aside className="card-sidebar">
         <PlotCard
+          wheels={wheels}
           results={results}
           spinning={spinning}
           title={title}
@@ -189,7 +243,11 @@ export default function App() {
       {showLibrary && (
         <div className="library-overlay" onClick={() => setShowLibrary(false)}>
           <div className="library-panel" onClick={(e) => e.stopPropagation()}>
-            <Library refreshKey={refreshKey} onOpen={handleOpen} />
+            <Library
+              refreshKey={refreshKey}
+              currentGenre={genreId}
+              onOpen={handleOpen}
+            />
           </div>
         </div>
       )}
