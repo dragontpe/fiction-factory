@@ -12,7 +12,7 @@ const GENRE_STORAGE_KEY = "fiction-factory.genre";
 function loadGenre(): GenreId {
   try {
     const stored = localStorage.getItem(GENRE_STORAGE_KEY);
-    if (stored === "mystery" || stored === "scifi") return stored;
+    if (stored === "mystery" || stored === "scifi" || stored === "pulp") return stored;
   } catch {}
   return "mystery";
 }
@@ -158,17 +158,15 @@ export default function App() {
     <div className={`app theme-${genreId} ${cardOpen ? "card-open" : "card-closed"}`}>
       <header className="app-header">
         <div className="app-title">
-          {genreId === "mystery" ? (
-            <>
-              <span className="title-fiction">FICTION</span>
-              <span className="title-factory">FACTORY</span>
-            </>
-          ) : (
-            <>
-              <span className="title-fiction">FICTION</span>
-              <span className="title-factory">FACTORY/68</span>
-            </>
-          )}
+          {(() => {
+            const suffix = genreId === "scifi" ? "/68" : genreId === "pulp" ? "/35" : "";
+            return (
+              <>
+                <span className="title-fiction">FICTION</span>
+                <span className="title-factory">FACTORY{suffix}</span>
+              </>
+            );
+          })()}
         </div>
         <div className="genre-tabs">
           {GENRE_LIST.map((g) => (

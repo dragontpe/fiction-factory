@@ -42,6 +42,46 @@
   --sidebar-w: 360px;
 }
 
+/* ---------- PULP ADVENTURE THEME (oxblood/ochre/cream, magazine-cover) ---------- */
+.theme-pulp {
+  --oxblood: #5a1818;
+  --oxblood-dark: #2a0606;
+  --oxblood-light: #7a2222;
+  --pulp-red: #c81e1e;
+  --pulp-red-bright: #e63c1e;
+  --ochre: #d4a017;
+  --ochre-light: #e8c155;
+  --ochre-dark: #8a6f1f;
+  --cream: #f4e4b8;
+  --cream-light: #faf0d4;
+  --pulp-paper: #ebd58a;
+  --pulp-paper-aged: #d8b870;
+  --ink: #2a1808;
+  --ink-fade: #5a3a1a;
+
+  --bg-deep: var(--oxblood-dark);
+  --bg: var(--oxblood);
+  --bg-light: var(--oxblood-light);
+  --accent: var(--ochre);
+  --accent-light: var(--ochre-light);
+  --accent-dark: var(--ochre-dark);
+  --disc-grad-0: var(--cream-light);
+  --disc-grad-1: var(--pulp-paper);
+  --disc-grad-2: var(--pulp-paper-aged);
+  --disc-stroke: var(--pulp-red);
+  --disc-text: var(--ink);
+  --label-text: var(--ochre-light);
+  --label-sub: var(--cream);
+  --card-bg: var(--pulp-paper);
+  --card-ink: var(--ink);
+  --card-fade: var(--pulp-paper-aged);
+  --display-font: "Limelight", "Special Elite", serif;
+  --display-italic: "Cinzel", "IM Fell English", serif;
+  --body-font: "Special Elite", "Courier New", monospace;
+
+  --sidebar-w: 360px;
+}
+
 /* ---------- SCI-FI THEME (cyberpunk/terminal/phosphor green) ---------- */
 .theme-scifi {
   --green: #33ff66;
@@ -135,6 +175,24 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   z-index: 0;
 }
 
+/* PULP background — magazine cover, oxblood + textured paper */
+.theme-pulp {
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--oxblood-light), var(--oxblood) 50%, var(--oxblood-dark)),
+    var(--oxblood-dark);
+  color: var(--cream);
+}
+
+.theme-pulp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+
 /* SCI-FI background — terminal phosphor CRT */
 .theme-scifi {
   background:
@@ -193,6 +251,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   border-bottom: 1px solid var(--green-dark);
 }
 
+.theme-pulp .app-header {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent);
+  border-bottom: 2px solid var(--pulp-red);
+}
+
 .app-title {
   font-family: var(--display-font);
   font-weight: 400;
@@ -215,6 +278,15 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-scifi .title-fiction { color: var(--green); }
 .theme-scifi .title-factory { color: var(--green); margin-left: 6px; }
+
+.theme-pulp .app-title {
+  font-family: "Limelight", serif;
+  font-size: 32px;
+  letter-spacing: 6px;
+  text-shadow: 2px 2px 0 var(--oxblood-dark), 0 0 12px rgba(232, 193, 85, 0.4);
+}
+.theme-pulp .title-fiction { color: var(--ochre-light); }
+.theme-pulp .title-factory { color: var(--pulp-red-bright); margin-left: 10px; }
 
 @keyframes phosphor-flicker {
   0%, 100% { opacity: 1; }
@@ -239,6 +311,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 
 .theme-mystery .genre-tabs { border-color: var(--ink-fade); }
 .theme-scifi .genre-tabs { border-color: var(--green-mid); box-shadow: 0 0 8px rgba(51, 255, 102, 0.2); }
+.theme-pulp .genre-tabs { border-color: var(--ochre); box-shadow: 0 0 8px rgba(212, 160, 23, 0.2); }
 
 .genre-tab {
   font-family: var(--body-font);
@@ -255,6 +328,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-mystery .genre-tab { color: var(--paper); }
 .theme-scifi .genre-tab { color: var(--green-mid); font-size: 14px; }
+.theme-pulp .genre-tab { color: var(--cream); }
 
 .genre-tab:hover { opacity: 1; }
 
@@ -269,6 +343,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   opacity: 1;
   text-shadow: 0 0 4px rgba(51, 255, 102, 0.8);
   box-shadow: inset 0 0 4px rgba(51, 255, 102, 0.3);
+}
+.theme-pulp .genre-tab.active {
+  background: var(--pulp-red);
+  color: var(--cream-light);
+  opacity: 1;
 }
 
 .app-actions {
@@ -308,6 +387,22 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   text-shadow: 0 0 4px rgba(51, 255, 102, 0.6);
   box-shadow: 0 0 8px rgba(51, 255, 102, 0.3), inset 0 0 4px rgba(51, 255, 102, 0.2);
 }
+
+.theme-pulp .lever-button,
+.theme-pulp .primary-button {
+  background: var(--pulp-red);
+  color: var(--cream-light);
+  border: 1px solid var(--oxblood-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.theme-pulp .lever-button:hover,
+.theme-pulp .primary-button:hover {
+  background: var(--pulp-red-bright);
+}
 .theme-scifi .lever-button:hover,
 .theme-scifi .primary-button:hover {
   background: var(--green-dark);
@@ -346,6 +441,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-scifi .ghost-button:hover { color: var(--green); border-color: var(--green); text-shadow: 0 0 4px rgba(51, 255, 102, 0.6); }
 
+.theme-pulp .ghost-button {
+  color: var(--cream);
+  border: 1px solid var(--ochre-dark);
+  opacity: 0.9;
+}
+.theme-pulp .ghost-button:hover { opacity: 1; border-color: var(--ochre-light); color: var(--ochre-light); }
+
 .ghost-button:disabled { opacity: 0.3; cursor: not-allowed; }
 
 .icon-button {
@@ -359,6 +461,8 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 .theme-mystery .icon-button:hover { color: var(--brass); }
 .theme-scifi .icon-button { color: var(--green-dark); }
 .theme-scifi .icon-button:hover { color: var(--green); }
+.theme-pulp .icon-button { color: var(--ochre-dark); }
+.theme-pulp .icon-button:hover { color: var(--pulp-red-bright); }
 
 /* ---------- Desk ---------- */
 .desk {
@@ -415,6 +519,22 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 .theme-scifi .wheel-name::before { content: "["; margin-right: 4px; opacity: 0.6; }
 .theme-scifi .wheel-name::after { content: "]"; margin-left: 4px; opacity: 0.6; }
 
+.theme-pulp .wheel-name {
+  font-family: "Limelight", serif;
+  font-size: 13px;
+  color: var(--ochre-light);
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 0 var(--oxblood-dark);
+}
+.theme-pulp .wheel-subtitle {
+  font-family: "Cinzel", serif;
+  font-style: normal;
+  color: var(--cream);
+  opacity: 0.8;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
 .wheel-subtitle {
   font-family: var(--display-italic);
   font-style: italic;
@@ -446,6 +566,10 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   filter: drop-shadow(0 0 6px rgba(51, 255, 102, 0.25));
 }
 
+.theme-pulp .wheel-stage {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+
 .wheel-svg { cursor: pointer; display: block; will-change: transform; }
 .wheel-svg.locked { cursor: not-allowed; filter: brightness(0.85); }
 .wheel-svg.spinning { cursor: default; }
@@ -461,6 +585,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-mystery .wheel-arrow { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7)); }
 .theme-scifi .wheel-arrow { filter: drop-shadow(0 0 4px rgba(51, 255, 102, 0.8)); }
+.theme-pulp .wheel-arrow { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)); }
 
 .wheel-lock {
   position: absolute;
@@ -497,6 +622,16 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   box-shadow: 0 0 6px rgba(51, 255, 102, 0.8);
 }
 
+.theme-pulp .wheel-lock {
+  background: rgba(40, 8, 8, 0.85);
+  border: 1px solid var(--ochre);
+  color: var(--cream);
+}
+.theme-pulp .wheel-lock.is-locked {
+  background: var(--pulp-red);
+  color: var(--cream-light);
+}
+
 .wheel-stage:hover .wheel-lock { opacity: 1; }
 .wheel-lock.is-locked { opacity: 1; }
 
@@ -523,6 +658,12 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   border: 1px solid var(--green-dark);
   font-size: 11px;
   text-shadow: 0 0 3px rgba(51, 255, 102, 0.4);
+}
+
+.theme-pulp .wheel-result {
+  color: var(--cream-light);
+  background: rgba(40, 8, 8, 0.7);
+  border: 1px solid var(--ochre-dark);
 }
 
 .theme-mystery .wheel-result.spinning-text {
@@ -582,6 +723,16 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   font-family: var(--body-font);
 }
 
+.theme-pulp .plot-card {
+  background: var(--pulp-paper);
+  border: 2px solid var(--pulp-red);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 16px 40px rgba(0, 0, 0, 0.4);
+  transform: rotate(0.4deg);
+}
+
 .plot-card-empty-message {
   padding: 16px 8px;
   font-style: italic;
@@ -589,6 +740,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-mystery .plot-card-empty-message { color: var(--ink-fade); }
 .theme-scifi .plot-card-empty-message { color: var(--green-dark); font-style: normal; font-size: 16px; }
+.theme-pulp .plot-card-empty-message { color: var(--ink-fade); font-style: italic; }
 
 .theme-scifi .plot-card-empty-message::before { content: "> "; opacity: 0.8; }
 .theme-scifi .plot-card-empty-message::after {
@@ -608,6 +760,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 
 .theme-mystery .plot-card-header { border-bottom: 1px solid var(--paper-shadow); }
 .theme-scifi .plot-card-header { border-bottom: 1px solid var(--green-dark); }
+.theme-pulp .plot-card-header { border-bottom: 2px solid var(--pulp-red); }
 
 .plot-card-title {
   font-family: var(--display-font);
@@ -631,6 +784,14 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-scifi .plot-card-title::placeholder { color: var(--green-dark); }
 
+.theme-pulp .plot-card-title {
+  font-family: "Limelight", serif;
+  color: var(--pulp-red);
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.theme-pulp .plot-card-title::placeholder { color: var(--card-fade); }
+
 .plot-card-meta {
   font-family: var(--body-font);
   font-size: 10px;
@@ -640,6 +801,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-mystery .plot-card-meta { color: var(--ink-fade); }
 .theme-scifi .plot-card-meta { color: var(--green-mid); font-size: 14px; }
+.theme-pulp .plot-card-meta { color: var(--ochre-dark); }
 
 .plot-card-body { display: flex; flex-direction: column; gap: 4px; }
 
@@ -652,6 +814,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 
 .theme-mystery .plot-card-row { border-bottom: 1px dotted rgba(0, 0, 0, 0.08); }
 .theme-scifi .plot-card-row { border-bottom: 1px dotted var(--green-dark); }
+.theme-pulp .plot-card-row { border-bottom: 1px dotted rgba(90, 24, 24, 0.25); }
 
 .plot-card-row-label {
   font-family: var(--display-font);
@@ -663,6 +826,12 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 .theme-mystery .plot-card-row-label { color: var(--ink-fade); }
 .theme-scifi .plot-card-row-label { color: var(--green-mid); font-size: 12px; }
 .theme-scifi .plot-card-row-label::before { content: "> "; opacity: 0.7; }
+.theme-pulp .plot-card-row-label {
+  font-family: "Limelight", serif;
+  color: var(--pulp-red);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
 
 .plot-card-row-value {
   font-family: var(--body-font);
@@ -675,9 +844,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   font-size: 14px;
   text-shadow: 0 0 3px rgba(51, 255, 102, 0.3);
 }
+.theme-pulp .plot-card-row-value { color: var(--ink); }
 
 .theme-mystery .plot-card-row-value .muted { color: var(--paper-shadow); }
 .theme-scifi .plot-card-row-value .muted { color: var(--green-dark); }
+.theme-pulp .plot-card-row-value .muted { color: var(--card-fade); }
 
 .plot-card-notes {
   width: 100%;
@@ -705,6 +876,13 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-scifi .plot-card-notes::placeholder { color: var(--green-dark); }
 .theme-scifi .plot-card-notes:focus { border-color: var(--green-mid); border-style: solid; box-shadow: 0 0 6px rgba(51, 255, 102, 0.2); }
+
+.theme-pulp .plot-card-notes {
+  border: 1px dashed var(--ochre-dark);
+  color: var(--ink);
+}
+.theme-pulp .plot-card-notes::placeholder { color: var(--card-fade); font-style: italic; }
+.theme-pulp .plot-card-notes:focus { border-color: var(--pulp-red); border-style: solid; }
 
 .plot-card-actions {
   display: flex;
@@ -746,6 +924,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   border: 1px solid var(--green-mid);
   box-shadow: 0 0 20px rgba(51, 255, 102, 0.3);
 }
+.theme-pulp .library-panel {
+  background: var(--pulp-paper);
+  color: var(--ink);
+  border: 2px solid var(--pulp-red);
+}
 
 .library { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 
@@ -759,6 +942,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 
 .theme-mystery .library-header { border-bottom: 1px solid var(--paper-shadow); }
 .theme-scifi .library-header { border-bottom: 1px solid var(--green-dark); }
+.theme-pulp .library-header { border-bottom: 2px solid var(--pulp-red); }
 
 .library-header h2 {
   margin: 0;
@@ -770,6 +954,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   font-size: 26px;
   color: var(--green);
   text-shadow: 0 0 4px rgba(51, 255, 102, 0.5);
+}
+.theme-pulp .library-header h2 {
+  font-family: "Limelight", serif;
+  color: var(--pulp-red);
+  letter-spacing: 3px;
 }
 
 .library-controls { display: flex; gap: 6px; }
@@ -792,11 +981,16 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   color: var(--green);
   font-size: 14px;
 }
+.theme-pulp .library-search {
+  border: 1px solid var(--ochre-dark);
+  color: var(--ink);
+}
 
 .library-list { overflow-y: auto; padding: 4px 0; }
 .library-empty { padding: 32px; text-align: center; }
 .theme-mystery .library-empty { color: var(--ink-fade); }
 .theme-scifi .library-empty { color: var(--green-dark); }
+.theme-pulp .library-empty { color: var(--ink-fade); }
 
 .library-item {
   display: flex;
@@ -809,6 +1003,8 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 .theme-mystery .library-item:hover { background: rgba(0, 0, 0, 0.04); }
 .theme-scifi .library-item { border-bottom: 1px dotted var(--green-dark); }
 .theme-scifi .library-item:hover { background: rgba(51, 255, 102, 0.08); }
+.theme-pulp .library-item { border-bottom: 1px dotted rgba(90, 24, 24, 0.2); }
+.theme-pulp .library-item:hover { background: rgba(200, 30, 30, 0.06); }
 
 .library-item-title {
   font-family: var(--display-font);
@@ -816,6 +1012,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   letter-spacing: 1px;
 }
 .theme-scifi .library-item-title { font-size: 18px; color: var(--green); }
+.theme-pulp .library-item-title { color: var(--ink); font-family: "Limelight", serif; }
 
 .fav-star { color: var(--accent); margin-right: 6px; }
 
@@ -826,6 +1023,7 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 .theme-mystery .library-item-date { color: var(--ink-fade); }
 .theme-scifi .library-item-date { color: var(--green-dark); font-size: 12px; }
+.theme-pulp .library-item-date { color: var(--ink-fade); }
 
 .library-genre-tag {
   display: inline-block;
@@ -845,6 +1043,11 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   border: 1px solid var(--green-mid);
   color: var(--green-mid);
   font-size: 11px;
+}
+.theme-pulp .library-genre-tag {
+  background: rgba(200, 30, 30, 0.1);
+  border: 1px solid var(--pulp-red);
+  color: var(--pulp-red);
 }
 
 .library-item-actions { display: flex; gap: 4px; }
@@ -873,15 +1076,21 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
   background: var(--green-dark);
   border-radius: 4px;
 }
+.theme-pulp .desk::-webkit-scrollbar-track,
+.theme-pulp .card-sidebar::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
+.theme-pulp .desk::-webkit-scrollbar-thumb,
+.theme-pulp .card-sidebar::-webkit-scrollbar-thumb { background: var(--ochre-dark); border-radius: 4px; }
 
 .theme-mystery .library-list::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); }
 .theme-mystery .library-list::-webkit-scrollbar-thumb { background: var(--paper-shadow); border-radius: 4px; }
 .theme-scifi .library-list::-webkit-scrollbar-track { background: rgba(0, 30, 10, 0.4); }
 .theme-scifi .library-list::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 4px; }
+.theme-pulp .library-list::-webkit-scrollbar-track { background: rgba(90, 24, 24, 0.1); }
+.theme-pulp .library-list::-webkit-scrollbar-thumb { background: var(--ochre-dark); border-radius: 4px; }
 
 /* ---------- Narrow window fallback ---------- */
 @media (max-width: 1180px) {
-  :root, .theme-mystery, .theme-scifi { --sidebar-w: 320px; }
+  :root, .theme-mystery, .theme-scifi, .theme-pulp { --sidebar-w: 320px; }
   .wheel-large { width: 180px; }
   .wheel-small { width: 130px; }
 }

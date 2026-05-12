@@ -1,5 +1,6 @@
 import { MYSTERY_WHEELS } from "./wheels-mystery";
 import { SCIFI_WHEELS } from "./wheels-scifi";
+import { PULP_WHEELS } from "./wheels-pulp";
 
 export type Wheel = {
   id: string;
@@ -9,7 +10,7 @@ export type Wheel = {
   entries: string[];
 };
 
-export type GenreId = "mystery" | "scifi";
+export type GenreId = "mystery" | "scifi" | "pulp";
 
 export type Genre = {
   id: GenreId;
@@ -33,6 +34,13 @@ export const GENRES: Record<GenreId, Genre> = {
     tagline: "Pulp & New Wave, 1950–1979",
     source: "Astounding · Galaxy · F&SF",
     wheels: SCIFI_WHEELS,
+  },
+  pulp: {
+    id: "pulp",
+    name: "Pulp Adventure",
+    tagline: "Two-Fisted Adventure, 1920–1949",
+    source: "Adventure · Argosy · Doc Savage",
+    wheels: PULP_WHEELS,
   },
 };
 
