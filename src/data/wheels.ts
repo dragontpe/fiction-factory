@@ -1,6 +1,7 @@
 import { MYSTERY_WHEELS } from "./wheels-mystery";
 import { SCIFI_WHEELS } from "./wheels-scifi";
 import { PULP_WHEELS } from "./wheels-pulp";
+import { WESTERN_WHEELS } from "./wheels-western";
 
 export type Wheel = {
   id: string;
@@ -10,7 +11,7 @@ export type Wheel = {
   entries: string[];
 };
 
-export type GenreId = "mystery" | "scifi" | "pulp";
+export type GenreId = "mystery" | "scifi" | "pulp" | "western";
 
 export type Genre = {
   id: GenreId;
@@ -41,6 +42,13 @@ export const GENRES: Record<GenreId, Genre> = {
     tagline: "Two-Fisted Adventure, 1920–1949",
     source: "Adventure · Argosy · Doc Savage",
     wheels: PULP_WHEELS,
+  },
+  western: {
+    id: "western",
+    name: "Western",
+    tagline: "Dime Western & Western Story, 1900–1955",
+    source: "Wister · Grey · Brand · Haycox",
+    wheels: WESTERN_WHEELS,
   },
 };
 

@@ -52,6 +52,7 @@ export function Library({ refreshKey, currentGenre, onOpen }: Props) {
             <option value="mystery">Mystery</option>
             <option value="scifi">Sci-Fi</option>
             <option value="pulp">Pulp</option>
+            <option value="western">Western</option>
           </select>
           <input
             className="library-search"

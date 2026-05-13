@@ -12,7 +12,12 @@ const GENRE_STORAGE_KEY = "fiction-factory.genre";
 function loadGenre(): GenreId {
   try {
     const stored = localStorage.getItem(GENRE_STORAGE_KEY);
-    if (stored === "mystery" || stored === "scifi" || stored === "pulp") return stored;
+    if (
+      stored === "mystery" ||
+      stored === "scifi" ||
+      stored === "pulp" ||
+      stored === "western"
+    ) return stored;
   } catch {}
   return "mystery";
 }
@@ -159,7 +164,10 @@ export default function App() {
       <header className="app-header">
         <div className="app-title">
           {(() => {
-            const suffix = genreId === "scifi" ? "/68" : genreId === "pulp" ? "/35" : "";
+            const suffix =
+              genreId === "scifi" ? "/68" :
+              genreId === "pulp" ? "/35" :
+              genreId === "western" ? "/85" : "";
             return (
               <>
                 <span className="title-fiction">FICTION</span>
